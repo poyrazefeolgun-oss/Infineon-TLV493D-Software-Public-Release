@@ -23,7 +23,6 @@ $getter = 'uint8_t getConversionFrameCounter() { return getRegBits(tlv493d::R_FR
 $build = Join-Path $work 'build'
 $sketch = $PSScriptRoot
 $sketchName = 'Infineon_Arduino'
-$destination = 'firmware/A1B6_Recovery_v1.hex'
 $settings = @{
     ARDUINO_DIRECTORIES_DATA = $ArduinoData
     ARDUINO_DIRECTORIES_USER = $work
@@ -45,7 +44,7 @@ try {
     }
 }
 
-$output = Join-Path $PSScriptRoot "../release_a1b6/$destination"
+$output = Join-Path $PSScriptRoot '../build/TLV493D-A1B6/A1B6_Recovery_v1.hex'
 $null = New-Item -ItemType Directory -Path (Split-Path -Parent $output) -Force
 Copy-Item -LiteralPath (Join-Path $build "$sketchName.ino.hex") -Destination $output
 Get-FileHash -LiteralPath $output

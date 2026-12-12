@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^v[0-9]+(?:_[a-zA-Z0-9_]+)?$') {
     throw 'Use a version such as v12_rebuild.'
 }
-$output = Join-Path $PSScriptRoot "../release_w2b6/firmware/W2B6_Measurement_${Version}_XMC_core_4.1.1.hex"
+$output = Join-Path $PSScriptRoot "../build/TLE493D-W2B6/W2B6_Measurement_${Version}_XMC_core_4.1.1.hex"
 if (Test-Path -LiteralPath $output) {
     throw "A firmware image already exists at $output. Choose a new version."
 }
