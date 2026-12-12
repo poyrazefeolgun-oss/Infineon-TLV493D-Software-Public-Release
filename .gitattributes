@@ -1,0 +1,3 @@
+# Preserve firmware bytes so recorded SHA-256 hashes survive Git checkouts.
+*.hex -text -diff
+*.bin -text
