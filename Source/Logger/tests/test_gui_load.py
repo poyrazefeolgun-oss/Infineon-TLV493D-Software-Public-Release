@@ -33,7 +33,9 @@ class GuiLoadTests(unittest.TestCase):
                     patch("serial.tools.list_ports.comports", return_value=[]):
                 gui = MagnetGUI()
                 try:
+                    self.assertEqual(gui.magnitude_value.text(), "—")
                     gui.plot_samples([(1., "", -20., 0., 0.), (8., "", 1., 2., 3.), (11., "", 50., 0., 0.)])
+                    self.assertEqual(gui.magnitude_value.text(), "50.000")
                     self.assertEqual(gui.pw_z.viewRange()[0], [1., 11.])
                     self.assertEqual(gui.pw_x.viewRange()[1], [-100., 100.])
                     gui.window_box.setCurrentIndex(gui.window_box.findData(5))
@@ -42,13 +44,18 @@ class GuiLoadTests(unittest.TestCase):
                     self.assertEqual(gui.pw_z.viewRange()[1], [-35., 35.])
                     self.assertEqual(gui.range_warning.text(), "Outside range: X")
                     gui.pause_view.setChecked(True)
-                    gui.plot_samples([(15., "", 4., 2., 1.)])
+                    gui.plot_samples([(15., "", 4., -2., 1.)])
                     self.assertEqual(gui.pw_z.viewRange()[0], [6., 11.])
                     self.assertEqual(gui.field_values[0].text(), "+4.000")
+                    self.assertEqual(gui.magnitude_value.text(), "4.583")
                     gui.pause_view.setChecked(False)
                     self.assertEqual(gui.pw_z.viewRange()[0], [10., 15.])
                     self.assertEqual(settings.value("plot/window_seconds", type=int), 5)
                     self.assertEqual(settings.value("plot/scale_mt", type=int), 35)
+                    gui.update_field_values((0., 0., 0.))
+                    self.assertEqual(gui.magnitude_value.text(), "0.000")
+                    gui.update_field_values()
+                    self.assertEqual(gui.magnitude_value.text(), "—")
                 finally:
                     gui.close()
 

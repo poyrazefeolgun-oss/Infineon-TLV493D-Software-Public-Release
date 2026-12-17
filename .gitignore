@@ -10,4 +10,5 @@ build_w2b6/
 build_*/
 dist_*/
 *.exe
+!/Windows/Infineon_Magnetic_Logger_2.exe
 *.zip

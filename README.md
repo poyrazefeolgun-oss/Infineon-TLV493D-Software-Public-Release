@@ -1,8 +1,10 @@
 # Bio-IRL Infineon Magnetic Field Logger
 
-View live X, Y, and Z magnetic field measurements and record them to CSV on Windows.
+Logger 2.5 shows X, Y, Z and the total field magnitude in mT. The three plots and the CSV format are unchanged.
 
-**[Download Logger 2.4 for Windows (.exe)](https://github.com/poyrazefeolgun-oss/Infineon-TLV493D-Software-Public-Release/releases/latest/download/Infineon_Magnetic_Logger_2.exe)**
+**[Download Logger 2.5 for Windows (.exe)](https://github.com/poyrazefeolgun-oss/Infineon-TLV493D-Software-Public-Release/raw/refs/heads/main/Windows/Infineon_Magnetic_Logger_2.exe)**
+
+If you downloaded the source ZIP, extract it and open `Windows/Infineon_Magnetic_Logger_2.exe`. No Python installation is needed.
 
 ## Get started
 
@@ -21,6 +23,7 @@ View live X, Y, and Z magnetic field measurements and record them to CSV on Wind
 
 | Folder | What’s inside |
 | --- | --- |
+| [Windows](Windows) | The ready-to-run [Logger 2.5 executable](Windows/Infineon_Magnetic_Logger_2.exe). |
 | [Firmware](Firmware) | The two ready-to-flash HEX files, filed by board model. |
 | [Guides](Guides) | [Setup](Guides/SETUP.md), [building from source](Guides/BUILD.md), and [publishing updates](Guides/PUBLISH.md). |
 | [Source](Source) | [Python logger](Source/Logger), [Arduino sketches](Source/Firmware), build scripts, and tests. |

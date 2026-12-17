@@ -1,3 +1,4 @@
+import math
 import sys
 import serial
 import serial.tools.list_ports
@@ -36,7 +37,7 @@ import time
 from datetime import datetime
 
 UI_REFRESH_MS = 100
-VERSION = "2.4"
+VERSION = "2.5"
 BOARD_NAMES = {"legacy": "A1B6", "w2b6": "W2B6"}
 AXIS_COLORS = ("#FF8C83", "#5CDBB7", "#A3B8FF")
 STYLE = """
@@ -179,20 +180,24 @@ class MagnetGUI(QMainWindow):
 
         readouts = QHBoxLayout()
         readouts.setSpacing(10)
-        self.field_values = []
-        for axis, color in zip("XYZ", AXIS_COLORS):
+
+        def add_readout(title, color):
             card = QFrame(objectName="panel")
             card_layout = QHBoxLayout(card)
             card_layout.setContentsMargins(12, 4, 12, 4)
-            card_layout.addWidget(QLabel(f"{axis} field", objectName="muted"))
+            card_layout.addWidget(QLabel(title, objectName="muted"))
             card_layout.addStretch()
             value = QLabel("—", objectName="readout")
             value.setStyleSheet(f"color: {color};")
-            value.setAccessibleName(f"{axis} field in millitesla")
+            value.setAccessibleName(f"{title} in millitesla")
             card_layout.addWidget(value)
             card_layout.addWidget(QLabel("mT", objectName="muted"))
-            self.field_values.append(value)
             readouts.addWidget(card, 1)
+            return value
+
+        self.field_values = [add_readout(f"{axis} field", color) for axis, color in zip("XYZ", AXIS_COLORS)]
+        self.magnitude_value = add_readout("Magnitude", "#FFD18C")
+        self.magnitude_value.setToolTip("Total field magnitude |B| = √(X² + Y² + Z²)")
         layout.addLayout(readouts)
 
         controls = QHBoxLayout()
@@ -525,6 +530,7 @@ class MagnetGUI(QMainWindow):
                 label.setText("—")
             else:
                 label.setText(f"{(0.0 if abs(value) < .0005 else value):+.3f}")
+        self.magnitude_value.setText("—" if None in fields else f"{math.hypot(*fields):.3f}")
 
     def apply_plot_settings(self):
         self.settings.setValue("plot/window_seconds", self.window_box.currentData())

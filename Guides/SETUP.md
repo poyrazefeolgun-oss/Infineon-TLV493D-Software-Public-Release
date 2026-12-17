@@ -1,14 +1,14 @@
 # Set up and use the Windows logger
 
-**[Download Logger 2.4 for Windows (.exe)](https://github.com/poyrazefeolgun-oss/Infineon-TLV493D-Software-Public-Release/releases/latest/download/Infineon_Magnetic_Logger_2.exe)**
+**[Download Logger 2.5 for Windows (.exe)](https://github.com/poyrazefeolgun-oss/Infineon-TLV493D-Software-Public-Release/raw/refs/heads/main/Windows/Infineon_Magnetic_Logger_2.exe)**
 
-View live X, Y, and Z magnetic field measurements and record them to CSV. The same Windows app works with both boards.
+The [Windows folder](../Windows) includes the app for both boards. Extract the ZIP before opening the EXE.
 
 ## Choose and flash the firmware
 
 If your board already streams measurements in the logger, skip to [Measure and record](#measure-and-record). For a new setup or a firmware update, download the HEX that matches the model printed on your board.
 
-| Board | Firmware download | Mode in Logger 2.4 |
+| Board | Firmware download | Mode in Logger 2.5 |
 | --- | --- | --- |
 | TLE493D-W2B6 2GO v1.0, sensor address A0 | [W2B6 Measurement v12 (.hex)](https://github.com/poyrazefeolgun-oss/Infineon-TLV493D-Software-Public-Release/releases/latest/download/W2B6_Measurement_v12_XMC_core_4.1.1.hex) | `TLE493D-W2B6` |
 | TLV493D-A1B6 | [A1B6 Recovery v1 (.hex)](https://github.com/poyrazefeolgun-oss/Infineon-TLV493D-Software-Public-Release/releases/latest/download/A1B6_Recovery_v1.hex) | `TLV493D-A1B6` |
@@ -23,6 +23,8 @@ If your board already streams measurements in the logger, skip to [Measure and r
 1. Connect the board by USB and run `Infineon_Magnetic_Logger_2.exe`.
 2. Select the board mode and its COM port. Click **MEASURE** and wait for **Live**.
 3. Click **START RECORDING**, choose a CSV destination, and click **STOP RECORDING** when finished.
+
+**Magnitude** displays √(X² + Y² + Z²) in mT using the latest sample. It updates even while the plots are paused. CSV files still contain only the device timestamp and X, Y and Z values.
 
 ## Recording settings and troubleshooting
 
